@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-224344-F525-CritchMortonPeriodicMPSFourQubitRecovery",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $N\\ge 4$, are four adjacent qubits necessary and sufficient to determine a generic state in $S_N$ up to a unit phase from one reduced density matrix?\n\nMore precisely, does there exist, for each $N$, a nonempty relatively open dense set $G\\subseteq S_N$ on which both of the following hold?\n\n- For each $\\psi\\in G$, every $\\phi\\in S_N$ with $Q_4(\\phi)=Q_4(\\psi)$ is phase-equivalent to the original state.\n- For each $\\psi\\in G$, there is a $\\phi\\in S_N$ with $Q_3(\\phi)=Q_3(\\psi)$ that differs from the original state by more than a phase. Tracing out further sites gives the same ambiguity for shorter blocks.",
+          "title": "Critch–Morton Conjecture 10 on Four-Qubit Recovery of Periodic Matrix Product States",
+          "value": "The conjecture asks for the exact size of one adjacent block needed for generic state tomography in the binary periodic bond-two model."
+        },
+        "zh": {
+          "statement": "对每个 $N\\ge 4$，通过一个约化密度矩阵把 $S_N$ 中的泛型态重建到只差一个单位相位，所需的连续量子比特数是否恰为四？\n\n具体而言，对每个 $N$，是否存在一个非空的相对开稠密集 $G\\subseteq S_N$，使下列两个断言同时成立？\n\n- 对每个 $\\psi\\in G$，任意满足 $Q_4(\\phi)=Q_4(\\psi)$ 的 $\\phi\\in S_N$ 都与原态相位等价。\n- 对每个 $\\psi\\in G$，存在一个 $\\phi\\in S_N$ 满足 $Q_3(\\phi)=Q_3(\\psi)$，且与原态不相位等价。继续对区块内的位取偏迹，可得更短区块也存在同一歧义。",
+          "title": "Critch–Morton 关于四个相邻量子比特重建周期矩阵乘积态的猜想 10",
+          "value": "本猜想询问在二元、键维为二的周期模型中，用一个连续区块进行泛型态层析所需的最小区块长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrew Critch",
+          "Jason Morton"
+        ],
+        "locator": "Section 2, Conjecture 10 and the displayed partial trace on p. 7. Section 1, Eq. (1), p. 2 gives the periodic amplitudes.",
+        "path": "README.md",
+        "prior_credit": "Critch and Morton pose the four-site threshold and give the four-site partial trace formula. At the referenced TrureTuring revision, three_site_recovery_principal_open proves three-site phase recovery on a nonempty principal open of the actual periodic state image for every length at least four. This establishes four-site sufficiency by partial trace and disproves four-site minimality.",
+        "revision": "6409671a439fa307f0b6e830e01842587f26124a",
+        "sha256": "84b3f70a50775d33ad77ded43ae345ba3b6cfe8d3b58a3e830b533a6923b0f66"
+      },
+      "state": "preparing",
+      "target_digest": "bedcd39e6d32bb108326d94cbb8de5122293b65b25e27f258932e047a6c4aef3"
+    }
+  }
 }
