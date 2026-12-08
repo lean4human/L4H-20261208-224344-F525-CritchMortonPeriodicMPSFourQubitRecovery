@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 4 is included and the model includes nongeneric image points as potential competitors.",
+      "clause": "periodic-state-domain",
+      "conclusion": "The predicate is about equality up to unit phase of state amplitudes in the model.",
+      "definitions": "C10Word uses Fin n and binary labels. C10Matrices supplies two shared complex 2-by-2 matrices, and List.ofFn.prod preserves the written order of the cores.",
+      "dependencies": "Paper equation (1) and the definition of PB on p. 2.",
+      "hypotheses": "The physical and virtual dimensions are both two, with trace boundary and a common core at every site.",
+      "nonvacuity": "The actual image contains the product state from the identity and zero cores. The upstream recovery locus also has an actual rank-four witness at each length.",
+      "quantifiers": "The natural r enumerates every N = r + 4. Both the target state and all competitors lie in the actual image.",
+      "scope_and_credit": "Critch and Morton use PB without an overline in the formula following Conjecture 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All lengths admitting the four-site observation start with N = 4.",
+      "clause": "generic-locus",
+      "conclusion": "The two conditions are simultaneous on a generic locus. Two separate open dense loci would give a common one by intersection.",
+      "definitions": "The subtype of the finite-dimensional complex amplitude space carries the relative Euclidean topology.",
+      "dependencies": "Source use of generic state and generic fibers in Conjecture 10 and the paragraph immediately after it.",
+      "hypotheses": "The manuscript states its reading of genericity explicitly.",
+      "nonvacuity": "A continuous coordinate polynomial nonzero at an actual amplitude gives a nonempty relatively open recovery locus, which any dense subset must meet.",
+      "quantifiers": "Each length has a common locus for the two clauses, and each target in that locus meets both clauses.",
+      "scope_and_credit": "The source says generic. The frozen manuscript makes the relative Euclidean interpretation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 4, the empty complementary word is unique and the observation is the full outer product, of rank one for a nonzero state.",
+      "clause": "four-site-sufficiency",
+      "conclusion": "The two complete amplitude functions differ by unit phase.",
+      "definitions": "c10ReducedDensity concatenates a retained word with the complementary word, sums over the complement, and uses complex conjugation. c10SamePhase uses a unit-modulus scalar.",
+      "dependencies": "Paper p. 7, displayed partial trace and unit-circle fiber description. Fin.append and the complex star implement the displayed formula.",
+      "hypotheses": "Equality of the single raw four-site partial trace is equality at all retained indices.",
+      "nonvacuity": "The four-site observation determines its three-site partial trace. Three-site recovery on the upstream principal open therefore implies four-site recovery there.",
+      "quantifiers": "For each target in G, compare every actual periodic state of the same length.",
+      "scope_and_credit": "This is the sufficiency in the Critch–Morton conjecture. The later three-site recovery used here is repository-derived in TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Translation invariance moves each shorter adjacent block to a prefix. For N = 4 exactly one site is traced out in the three-site observation.",
+      "clause": "four-site-necessity",
+      "conclusion": "The same competitor preserves the ambiguity after any further contained partial trace. Thus three-site ambiguity is the lower-bound clause for the threshold.",
+      "definitions": "Negating the universal recovery implication gives precisely this same-density nonphase competitor.",
+      "dependencies": "The words ‘but no fewer’ on p. 7 and transitivity of partial trace. The proof cites TrureTuring at e1232e1d7d19b06c360ba2a2ced25cdf56be908e, D5.S3.Quantum.TensorNetworks.PeriodicMPSAmbiguityDensity.three_site_recovery_principal_open.",
+      "hypotheses": "The complement has r + 1 sites for the three-site observation and all pairs of retained indices are compared.",
+      "nonvacuity": "The fixed upstream theorem supplies a nonempty relatively open three-site recovery locus at every length. A dense set of three-site ambiguity would intersect it, giving a contradiction.",
+      "quantifiers": "Every target in G has an actual three-site competitor with the same observation outside its phase class.",
+      "scope_and_credit": "The lower-bound clause is part of the original numbered conjecture. Its formal refutation uses the fixed TrureTuring three-site theorem on the same actual model.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e15b4408f15b1d9e0f24ef638dfd078782a71899c23b7c8c5a5937a24cc0a9be",
+  "repository": "lean4human/L4H-20261208-224344-F525-CritchMortonPeriodicMPSFourQubitRecovery",
+  "reviewer_operation": "site-review-nc9mgNwuopce4Zz-xoi2H_CRzM0AdcQA9zVTKez_PIw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Andrew Critch and Jason Morton, Algebraic Geometry of Matrix Product States, SIGMA 10 (2014), 095, DOI 10.3842/SIGMA.2014.095, arXiv:1210.2812v4, §2, Conjecture 10 and the displayed partial trace on p. 7, with §1 equation (1) and the image definition on p. 2. The same numbered conjecture is in arXiv:1210.2812v1, §II, first posted October 10, 2012. The phrase ‘but no fewer’ is kept along with the sufficiency clarified by the following fiber formula. Both clauses of the proposed exact four-site threshold are retained for each N at least four, with relative Euclidean open dense genericity on the actual periodic trace image. Cyclic trace invariance identifies all placements of a single adjacent block. The later theorem is separately credited. The original article leaves both clauses as a conjecture.",
+  "source_digest": "84b3f70a50775d33ad77ded43ae345ba3b6cfe8d3b58a3e830b533a6923b0f66",
+  "target_id": "proposition"
+}

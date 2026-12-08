@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_N$ be the actual image of $\\psi_w=\\operatorname{tr}(A_{w_1}\\cdots A_{w_N})$",
+      "id": "periodic-state-domain",
+      "lean_fragment": "Set.range (c10Amplitude (n := n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a nonempty relatively open dense set $G\\subseteq S_N$",
+      "id": "generic-locus",
+      "lean_fragment": "G.Nonempty ∧ IsOpen G ∧ Dense G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $\\phi\\in S_N$ with $Q_4(\\phi)=Q_4(\\psi)$ is phase-equivalent to the original state",
+      "id": "four-site-sufficiency",
+      "lean_fragment": "c10Recovers 4 r (Nat.add_comm 4 r) ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a $\\phi\\in S_N$ with $Q_3(\\phi)=Q_3(\\psi)$ that differs from the original state by more than a phase",
+      "id": "four-site-necessity",
+      "lean_fragment": "¬ c10Recovers 3 (r + 1) (by omega) ψ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6409671a439fa307f0b6e830e01842587f26124a",
+  "reading": {
+    "en": {
+      "contribution": "The exact proposed threshold of four adjacent qubits is recorded by four-site recovery and three-site ambiguity on a common generic locus.",
+      "credit": "Andrew Critch and Jason Morton posed Conjecture 10 in their 2012 preprint and 2014 SIGMA paper. The later three-site phase recovery theorem is due to TrureTuring contributors at the cited fixed revision.",
+      "motivation": "The conjecture asks how much of a periodic matrix product state one must observe for generic tomography up to a unit phase.",
+      "statement": "For every $N\\ge 4$, are four adjacent qubits necessary and sufficient to determine a generic state in $S_N$ up to a unit phase from one reduced density matrix?\n\nMore precisely, does there exist, for each $N$, a nonempty relatively open dense set $G\\subseteq S_N$ on which both of the following hold?\n\n- For each $\\psi\\in G$, every $\\phi\\in S_N$ with $Q_4(\\phi)=Q_4(\\psi)$ is phase-equivalent to the original state.\n- For each $\\psi\\in G$, there is a $\\phi\\in S_N$ with $Q_3(\\phi)=Q_3(\\psi)$ that differs from the original state by more than a phase. Tracing out further sites gives the same ambiguity for shorter blocks.",
+      "title": "Critch–Morton Conjecture 10 on Four-Qubit Recovery of Periodic Matrix Product States"
+    },
+    "zh": {
+      "contribution": "将原文提出的恰好四位写为同一泛型集合上的四位可重建和三位有歧义。",
+      "credit": "Andrew Critch 与 Jason Morton 在 2012 年预印本及 2014 年 SIGMA 论文中提出猜想 10。后续三位相位重建定理归功于所引固定版本的 TrureTuring 贡献者。",
+      "motivation": "猜想询问在求到单位相位等价的意义下，通过一次局部观测重建周期矩阵乘积态需要多少个相邻量子比特。",
+      "statement": "对每个 $N\\ge 4$，通过一个约化密度矩阵把 $S_N$ 中的泛型态重建到只差一个单位相位，所需的连续量子比特数是否恰为四？\n\n具体而言，对每个 $N$，是否存在一个非空的相对开稠密集 $G\\subseteq S_N$，使下列两个断言同时成立？\n\n- 对每个 $\\psi\\in G$，任意满足 $Q_4(\\phi)=Q_4(\\psi)$ 的 $\\phi\\in S_N$ 都与原态相位等价。\n- 对每个 $\\psi\\in G$，存在一个 $\\phi\\in S_N$ 满足 $Q_3(\\phi)=Q_3(\\psi)$，且与原态不相位等价。继续对区块内的位取偏迹，可得更短区块也存在同一歧义。",
+      "title": "Critch–Morton 关于四个相邻量子比特重建周期矩阵乘积态的猜想 10"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-224344-F525-CritchMortonPeriodicMPSFourQubitRecovery",
+  "review_scope": {
+    "boundary_cases": "The N = 4 case uses the full density operator for sufficiency. The shorter observations are compatible by tracing out the last retained sites.",
+    "correspondence": {
+      "conclusion": "Four-site density determines phase throughout the locus and three-site density leaves a nonphase ambiguity at every point of it.",
+      "correspondence": "c10Recovers expresses transitivity of the unit-circle action in the observation fiber. Its negation at three sites expresses the lower bound by further partial trace.",
+      "definitions": "A binary word indexes the ordered product of the same two complex 2-by-2 cores at every site. Taking its trace gives an actual periodic amplitude. The observation is the entrywise sum of an amplitude times the conjugate amplitude over the common complementary word.",
+      "hypotheses": "The same two complex cores are used at all sites with periodic boundary. The generic-locus quantifier uses the relative Euclidean topology on the actual image.",
+      "reviewer": "site-review-nc9mgNwuopce4Zz-xoi2H_CRzM0AdcQA9zVTKez_PIw",
+      "scope": "Both clauses of the proposed exact four-site threshold are retained for each N at least four, with relative Euclidean open dense genericity on the actual periodic trace image. Cyclic trace invariance identifies all placements of a single adjacent block.",
+      "source_statement": "Andrew Critch and Jason Morton, Algebraic Geometry of Matrix Product States, SIGMA 10 (2014), 095, DOI 10.3842/SIGMA.2014.095, arXiv:1210.2812v4, §2, Conjecture 10 and the displayed partial trace on p. 7, with §1 equation (1) and the image definition on p. 2. The same numbered conjecture is in arXiv:1210.2812v1, §II, first posted October 10, 2012."
+    },
+    "dependencies": "Equation (1), the cyclicity of matrix trace, the displayed raw density formula, the finite sums for successive partial traces, and the fixed upstream three-site recovery theorem for the subsequent disproof.",
+    "domains": "Actual periodic trace amplitude functions from binary words to the complex numbers, with a topology inherited from the finite product of complex planes.",
+    "nonvacuity": "The actual range and the three-site recovery locus are inhabited. The latter is the nonvanishing set of a polynomial with an actual witness at every length.",
+    "preparer": "site-publication-6409671a439fa307f0b6e830e01842587f26124a",
+    "reviewer": "site-review-nc9mgNwuopce4Zz-xoi2H_CRzM0AdcQA9zVTKez_PIw",
+    "source_sha256": "84b3f70a50775d33ad77ded43ae345ba3b6cfe8d3b58a3e830b533a6923b0f66",
+    "target_digest": "bedcd39e6d32bb108326d94cbb8de5122293b65b25e27f258932e047a6c4aef3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrew Critch",
+      "Jason Morton"
+    ],
+    "locator": "Section 2, Conjecture 10 and the displayed partial trace on p. 7. Section 1, Eq. (1), p. 2 gives the periodic amplitudes.",
+    "path": "README.md",
+    "prior_credit": "Critch and Morton pose the four-site threshold and give the four-site partial trace formula. At the referenced TrureTuring revision, three_site_recovery_principal_open proves three-site phase recovery on a nonempty principal open of the actual periodic state image for every length at least four. This establishes four-site sufficiency by partial trace and disproves four-site minimality.",
+    "revision": "6409671a439fa307f0b6e830e01842587f26124a",
+    "sha256": "84b3f70a50775d33ad77ded43ae345ba3b6cfe8d3b58a3e830b533a6923b0f66"
+  },
+  "source_digest": "84b3f70a50775d33ad77ded43ae345ba3b6cfe8d3b58a3e830b533a6923b0f66",
+  "sources": {
+    "README.md": {
+      "sha256": "84b3f70a50775d33ad77ded43ae345ba3b6cfe8d3b58a3e830b533a6923b0f66"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Data.Fin.Tuple.Basic\nimport Mathlib.Data.List.OfFn\nimport Mathlib.LinearAlgebra.Matrix.Trace\n\nopen scoped BigOperators\n\nabbrev C10Word (n : ℕ) := Fin n → Fin 2\n\nabbrev C10Matrices := Fin 2 → Matrix (Fin 2) (Fin 2) ℂ\n\n/-- Periodic trace amplitudes, using the same two matrices at every site. -/\ndef c10Amplitude {n : ℕ} (A : C10Matrices) (w : C10Word n) : ℂ :=\n  ((List.ofFn fun i => A (w i)).prod).trace\n\ndef c10PeriodicStates (n : ℕ) : Set (C10Word n → ℂ) :=\n  Set.range (c10Amplitude (n := n))\n\n/-- The raw reduced density matrix on the first `k` sites. -/\nnoncomputable def c10ReducedDensity {n : ℕ} (k q : ℕ) (h : k + q = n)\n    (ψ : C10Word n → ℂ) (u v : C10Word k) : ℂ :=\n  ∑ b : C10Word q,\n    ψ (Fin.append u b ∘ Fin.cast h.symm) *\n      star (ψ (Fin.append v b ∘ Fin.cast h.symm))\n\ndef c10SamePhase {n : ℕ} (φ ψ : C10Word n → ℂ) : Prop :=\n  ∃ z : ℂ, ‖z‖ = 1 ∧ φ = z • ψ\n\ndef c10Recovers {n : ℕ} (k q : ℕ) (h : k + q = n)\n    (ψ : c10PeriodicStates n) : Prop :=\n  ∀ φ : c10PeriodicStates n,\n    c10ReducedDensity k q h φ.val = c10ReducedDensity k q h ψ.val →\n      c10SamePhase φ.val ψ.val\n\n/-- The conjectured least length is four. For the lower bound, ambiguity\n    at three sites implies ambiguity for every shorter adjacent block by partial trace. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, ∃ G : Set (c10PeriodicStates (r + 4)),\n    G.Nonempty ∧ IsOpen G ∧ Dense G ∧\n      ∀ ψ ∈ G,\n        c10Recovers 4 r (Nat.add_comm 4 r) ψ ∧\n        ¬ c10Recovers 3 (r + 1) (by omega) ψ\n",
+    "state": "preparing",
+    "target_digest": "bedcd39e6d32bb108326d94cbb8de5122293b65b25e27f258932e047a6c4aef3"
+  },
+  "target_id": "proposition"
+}

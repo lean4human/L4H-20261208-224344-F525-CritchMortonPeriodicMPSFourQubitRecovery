@@ -24,6 +24,30 @@
           "value": "本猜想询问在二元、键维为二的周期模型中，用一个连续区块进行泛型态层析所需的最小区块长度。"
         }
       },
+      "review": {
+        "boundary_cases": "The N = 4 case uses the full density operator for sufficiency. The shorter observations are compatible by tracing out the last retained sites.",
+        "correspondence": {
+          "conclusion": "Four-site density determines phase throughout the locus and three-site density leaves a nonphase ambiguity at every point of it.",
+          "correspondence": "c10Recovers expresses transitivity of the unit-circle action in the observation fiber. Its negation at three sites expresses the lower bound by further partial trace.",
+          "definitions": "A binary word indexes the ordered product of the same two complex 2-by-2 cores at every site. Taking its trace gives an actual periodic amplitude. The observation is the entrywise sum of an amplitude times the conjugate amplitude over the common complementary word.",
+          "hypotheses": "The same two complex cores are used at all sites with periodic boundary. The generic-locus quantifier uses the relative Euclidean topology on the actual image.",
+          "reviewer": "site-review-nc9mgNwuopce4Zz-xoi2H_CRzM0AdcQA9zVTKez_PIw",
+          "scope": "Both clauses of the proposed exact four-site threshold are retained for each N at least four, with relative Euclidean open dense genericity on the actual periodic trace image. Cyclic trace invariance identifies all placements of a single adjacent block.",
+          "source_statement": "Andrew Critch and Jason Morton, Algebraic Geometry of Matrix Product States, SIGMA 10 (2014), 095, DOI 10.3842/SIGMA.2014.095, arXiv:1210.2812v4, §2, Conjecture 10 and the displayed partial trace on p. 7, with §1 equation (1) and the image definition on p. 2. The same numbered conjecture is in arXiv:1210.2812v1, §II, first posted October 10, 2012."
+        },
+        "dependencies": "Equation (1), the cyclicity of matrix trace, the displayed raw density formula, the finite sums for successive partial traces, and the fixed upstream three-site recovery theorem for the subsequent disproof.",
+        "domains": "Actual periodic trace amplitude functions from binary words to the complex numbers, with a topology inherited from the finite product of complex planes.",
+        "evidence": {
+          "audit_sha256": "934a32d3a80d22ccd3ccac9b5b4244f57319e5e6df0716467900e169795aa9ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e15b4408f15b1d9e0f24ef638dfd078782a71899c23b7c8c5a5937a24cc0a9be"
+        },
+        "nonvacuity": "The actual range and the three-site recovery locus are inhabited. The latter is the nonvanishing set of a polynomial with an actual witness at every length.",
+        "preparer": "site-publication-6409671a439fa307f0b6e830e01842587f26124a",
+        "reviewer": "site-review-nc9mgNwuopce4Zz-xoi2H_CRzM0AdcQA9zVTKez_PIw",
+        "source_sha256": "84b3f70a50775d33ad77ded43ae345ba3b6cfe8d3b58a3e830b533a6923b0f66",
+        "target_digest": "bedcd39e6d32bb108326d94cbb8de5122293b65b25e27f258932e047a6c4aef3"
+      },
       "source": {
         "authors": [
           "Andrew Critch",
@@ -35,7 +59,7 @@
         "revision": "6409671a439fa307f0b6e830e01842587f26124a",
         "sha256": "84b3f70a50775d33ad77ded43ae345ba3b6cfe8d3b58a3e830b533a6923b0f66"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bedcd39e6d32bb108326d94cbb8de5122293b65b25e27f258932e047a6c4aef3"
     }
   }
